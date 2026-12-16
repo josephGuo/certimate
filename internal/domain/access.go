@@ -71,6 +71,11 @@ type AccessConfigForAliyun struct {
 	ResourceGroupId string `json:"resourceGroupId,omitempty"`
 }
 
+type AccessConfigForAnyns struct {
+	AuthMethod string `json:"authMethod,omitempty"`
+	ApiToken   string `json:"apiToken"`
+}
+
 type AccessConfigForAPISIX struct {
 	ServerUrl                string `json:"serverUrl"`
 	ApiKey                   string `json:"apiKey"`
@@ -320,8 +325,10 @@ type AccessConfigForGname struct {
 }
 
 type AccessConfigForGoDaddy struct {
-	ApiKey    string `json:"apiKey"`
-	ApiSecret string `json:"apiSecret"`
+	AuthMethod          string `json:"authMethod"`
+	ApiKey              string `json:"apiKey,omitempty"`
+	ApiSecret           string `json:"apiSecret,omitempty"`
+	PersonalAccessToken string `json:"personalAccessToken,omitempty"`
 }
 
 type AccessConfigForGoEdge struct {
